@@ -1,26 +1,24 @@
-@import "tailwindcss";
+body { margin: 0; background: black; color: #aaa; font-family: system-ui, sans-serif; }
+html { scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }
+.viewport { position: fixed; inset: 0; }
+p { text-align: center; margin-top: 45vh; }
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+.skip {
+  position: absolute;
+  bottom: max(22px, env(safe-area-inset-bottom));
+  right: max(22px, env(safe-area-inset-right));
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ffffff30;
+  border-radius: 50%;
+  background: #0008;
+  color: #c2c7d1;
+  cursor: pointer;
+  animation: show-skip .45s .45s backwards;
 }
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+.skip:hover, .skip:focus-visible { color: white; border-color: #ffffff80; animation: none; }
+@keyframes show-skip { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .skip { display: none; } }
